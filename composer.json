@@ -1,7 +1,7 @@
 {
     "name": "jovian/venusian-gtk",
     "description": "GTK 4 toolkit driver for the Venusian Surface bridge: connects PHP to GtkApplication, opens its windows and builds their menu bars through ext-gtk.",
-    "version": "0.11.2",
+    "version": "0.11.3",
     "type": "library",
     "keywords": [
         "framework",
@@ -26,7 +26,7 @@
     ],
     "require": {
         "php": "~8.4.27||^8.5.12",
-        "ext-gtk": "^0.11.2",
+        "ext-gtk": "^0.11.3",
         "venusian-surface/toolkits": "^0.11.0",
         "venusian-surface/contracts": "^0.11.0",
         "venusian-voyager/nuts-and-bolts": "^0.11.0"
