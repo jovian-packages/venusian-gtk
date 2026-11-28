@@ -45,15 +45,17 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends pkg-config libgtk-4-dev xvfb xauth dbus
+          sudo apt-get install -y --no-install-recommends pkg-config libgtk-4-dev xvfb xauth dbus \
+            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
+            gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-libav gstreamer1.0-gtk4
 
       - name: Install GTK (macOS)
         if: runner.os == 'macOS'
-        run: brew install gtk4 pkgconf
+        run: brew install gtk4 gstreamer pkgconf
 
-      - name: Build ext-gtk${{ runner.os == 'macOS' && ' and ext-appkit' || '' }}
+      - name: Build ext-gtk${{ runner.os == 'macOS' && ' and ext-appkit' || '' }} and ext-gstreamer
         env:
-          EXTENSIONS: ${{ runner.os == 'macOS' && 'gtk appkit' || 'gtk' }}
+          EXTENSIONS: ${{ runner.os == 'macOS' && 'gtk appkit gstreamer' || 'gtk gstreamer' }}
         run: |
           # Linux's scan directory is root's; Homebrew's PHP 8.5 has its own compiled in but not created.
           sudo=$([ "$RUNNER_OS" = Linux ] && echo sudo || true)

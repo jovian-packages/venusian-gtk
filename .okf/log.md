@@ -2,6 +2,8 @@
 
 ## 2026-11-28
 
+* **CI**: `.github/workflows/tests.yml` builds ext-gstreamer from its `0.11.x` branch next to ext-gtk, and installs GStreamer with its `gtk4paintablesink` (Homebrew's `gstreamer` on macOS; the `libgstreamer*-dev`, plugins-base, good, libav and `gstreamer1.0-gtk4` packages on Ubuntu). `require-dev` has jovian/venusian-gstreamer, which requires ext-gstreamer, so `composer update` failed on every cell with ext-gstreamer missing; the `gstreamer` video driver's cases need the sink.
+
 * **Version**: 0.11.3 in composer.json, with ext-gtk `^0.11.3`; nothing else changed.
 
 * **Fix**: the `gstreamer` driver's bar could not seek a recording streamed over the network: its scale's range was set once, when the media loaded, and a network mp3 reports no duration until it plays (GStreamer 1.24 on Ubuntu 24.04: none at load and while paused, 3905 s after 3 s of playing; an mp4 has its duration once loaded), so the scale stayed 0 to 1 s. The scale's range follows the duration each time the bar shows the position. Checked by Angel in stargazer2 on Ubuntu 24.04: a library recording seeks.
