@@ -2,6 +2,8 @@
 
 ## 2026-11-28
 
+* **Tests**: `tests/Integration/SaveTest.php` is removed. On the macOS runners the Integration suite stopped in it on every cell (GTK 4.24.1, where `GtkFileDialog` shows an `NSSavePanel` sheet); it passed on the Mac. [Window](/architecture/window.md)
+
 * **For 0.11.4**: [UI primitives](/architecture/ui-primitives.md): `GtkImage` does not refuse a file that holds no picture on GTK 4.22 (Ubuntu 26.04). There `gtk_picture_set_file()` reads what is no raster picture as SVG, an SVG with no size gets 200 x 200, and the picture's paintable is a blank `GdkTexture`, which `showFile()` takes for a picture read; GTK 4.24 (macOS) keeps an empty GtkSvg and the file is refused. Both cases of `tests/Integration/ImageFileTest.php` are skipped until then. The fix needs GTK's own loader, `gdk_texture_new_from_filename()` (a GError for a file it does not read), which ext-gtk does not bind.
 
 * **CI**: `.github/workflows/tests.yml` builds ext-gstreamer from its `0.11.x` branch next to ext-gtk, and installs GStreamer with its `gtk4paintablesink` (Homebrew's `gstreamer` on macOS; the `libgstreamer*-dev`, plugins-base, good, libav and `gstreamer1.0-gtk4` packages on Ubuntu). `require-dev` has jovian/venusian-gstreamer, which requires ext-gstreamer, so `composer update` failed on every cell with ext-gstreamer missing; the `gstreamer` video driver's cases need the sink. The Linux cells run on ubuntu-26.04: 24.04 has no `gstreamer1.0-gtk4` (26.04 has 0.14.4, with GTK 4.22 and GStreamer 1.28), and setup-php serves PHP 8.4 and 8.5, NTS and ZTS, there.
