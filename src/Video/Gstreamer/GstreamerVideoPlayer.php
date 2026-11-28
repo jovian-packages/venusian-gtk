@@ -72,6 +72,9 @@ final class GstreamerVideoPlayer implements GtkVideoPlayer, GstreamerPlayerListe
 
     private bool $released = false;
 
+    /** The scale's end: the duration it was last set to (1 while none is known). */
+    private float $range = 1.0;
+
     public function __construct(GtkVideoListener $listener, private readonly int $positionInterval)
     {
         $this->listener = WeakReference::create($listener);
@@ -118,6 +121,7 @@ final class GstreamerVideoPlayer implements GtkVideoPlayer, GstreamerPlayerListe
         $this->setLoop($loop);
         $this->setControls($controls);
         $this->player->load($url);
+        $this->range = 1.0;
         $this->scrub->setRange(0.0, 1.0);
         $this->showPosition();
     }
@@ -206,7 +210,6 @@ final class GstreamerVideoPlayer implements GtkVideoPlayer, GstreamerPlayerListe
         if (! is_null($sink)) {
             g_object_set_property($this->picture, 'paintable', g_object_get_property(GObject::fromPointer($sink->pointer()), 'paintable'));
         }
-        $this->scrub->setRange(0.0, max(1.0, $this->player->duration() ?? 0.0));
         $this->showPosition();
     }
 
@@ -308,8 +311,19 @@ final class GstreamerVideoPlayer implements GtkVideoPlayer, GstreamerPlayerListe
         }
     }
 
+    /**
+     * The scale and the time at the player's position. The scale ends at the duration once the
+     * media reports one: a network mp3 reports none until it plays (measured on GStreamer 1.24),
+     * where an mp4 has one once loaded.
+     */
     private function showPosition(): void
     {
+        $range = max(1.0, $this->player->duration() ?? 0.0);
+        if ($range !== $this->range) {
+            $this->range = $range;
+            $this->scrub->setRange(0.0, $range);
+        }
+
         $position = $this->player->position();
         $this->scrub->setValue($position);
         $this->time->setText(self::clock($position).' / '.self::clock($this->player->duration() ?? 0.0));

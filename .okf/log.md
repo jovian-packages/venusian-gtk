@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-28
+
+* **Fix**: the `gstreamer` driver's bar could not seek a recording streamed over the network: its scale's range was set once, when the media loaded, and a network mp3 reports no duration until it plays (GStreamer 1.24 on Ubuntu 24.04: none at load and while paused, 3905 s after 3 s of playing; an mp4 has its duration once loaded), so the scale stayed 0 to 1 s. The scale's range follows the duration each time the bar shows the position. Checked by Angel in stargazer2 on Ubuntu 24.04: a library recording seeks.
+
 ## 2026-11-27
 
 * **Update**: [Video](/design/video.md) amendment, approved and built: the `gtk` driver throws `VideoDriverUnsupported` on macOS, and `GtkVideo` catches that one class and has no player (an empty `GtkBox`, `supported()` false, `VideoFailed` with `TKVideo::NO_PLAYER` from topside); a bad driver name still throws. [UI primitives](/architecture/ui-primitives.md), [Config](/api/config.md), [Testing](/runbooks/testing.md). The gstreamer widget case reads the player's widget as the view's box's child (the box came with the maximum size, 58cef98). `VideoManagerTest` 6 and 1 skipped (Linux only), `VideoTest` 25, NTS and ZTS.
