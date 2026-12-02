@@ -28,7 +28,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: dom, curl, libxml, mbstring, zip
+          extensions: dom, curl, libxml, mbstring, posix, zip
           tools: composer
           coverage: none
         env:
@@ -53,9 +53,9 @@ jobs:
         if: runner.os == 'macOS'
         run: brew install gtk4 gstreamer pkgconf
 
-      - name: Build ext-gtk${{ runner.os == 'macOS' && ' and ext-appkit' || '' }} and ext-gstreamer
+      - name: Build ext-gtk${{ runner.os == 'macOS' && ', ext-appkit' || '' }}, ext-gstreamer and ext-posi (the tests only)
         env:
-          EXTENSIONS: ${{ runner.os == 'macOS' && 'gtk appkit gstreamer' || 'gtk gstreamer' }}
+          EXTENSIONS: ${{ runner.os == 'macOS' && 'gtk appkit gstreamer posi' || 'gtk gstreamer posi' }}
         run: |
           # Linux's scan directory is root's; Homebrew's PHP 8.5 has its own compiled in but not created.
           sudo=$([ "$RUNNER_OS" = Linux ] && echo sudo || true)

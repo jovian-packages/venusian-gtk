@@ -69,7 +69,9 @@ use Jovian\Toolkits\GTK\UI\GtkToggleButton;
 use Surface\Contracts\Toolkits\UI\TKSegmentedControl;
 use Jovian\Toolkits\GTK\UI\GtkSegmentedControl;
 use Surface\Contracts\Toolkits\UI\TKImage;
+use Surface\Contracts\Toolkits\UI\TKCanvas;
 use Jovian\Toolkits\GTK\UI\GtkImage;
+use Jovian\Toolkits\GTK\UI\GtkCanvas;
 use Surface\Contracts\Toolkits\UI\TKOverlay;
 use Jovian\Toolkits\GTK\UI\GtkOverlay;
 
@@ -112,6 +114,7 @@ class GtkAdapterDriver extends ToolkitAdapterDriver
         TKTextArea::class => GtkTextArea::class,
         TKWebView::class => GtkWebView::class,
         TKVideo::class => GtkVideo::class,
+        TKCanvas::class => GtkCanvas::class,
     ];
 
     private ?GtkVideoManager $video = null;

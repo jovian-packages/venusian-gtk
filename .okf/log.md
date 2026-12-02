@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-02
+
+* **Tests**: ext-posi is a declared, test-only dependency: `require-dev` and `suggest` in composer.json, never `require`; the two memory cases of `tests/Integration/CanvasTest.php` allocate their memory with it and skip, naming ext-posi, where it is not loaded; the README's Testing section and the [testing runbook](/runbooks/testing.md) say so, and `.github/workflows/tests.yml` builds it with the package's own extensions (`posi` in both EXTENSIONS lists, `posix` named on the setup-php line). Run: `tests/Integration/CanvasTest.php`, 6 passed.
+* **New**: [UI primitives](/architecture/ui-primitives.md): `GtkCanvas`, a picture in a scrolled window that shows a topside canvas's frame from its memory, registered for `TKCanvas` in `GtkAdapterDriver`. Tests: `tests/Windowless/CanvasTest.php` (the driver makes it, its format) and `tests/Integration/CanvasTest.php` (its pixel size and scale, a frame's memory on its picture, two frames in a row, and its size mail; the two that show a frame need ext-posi for a native address and skip without it).
+
 ## 2026-11-28
 
 * **Tests**: `tests/Integration/SaveTest.php` is removed. On the macOS runners the Integration suite stopped in it on every cell (GTK 4.24.1, where `GtkFileDialog` shows an `NSSavePanel` sheet); it passed on the Mac. [Window](/architecture/window.md)

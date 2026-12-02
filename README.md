@@ -29,6 +29,10 @@ Venusian GTK has documentation and guides on the [Venusian website](https://venu
 
 This codebase was built with LLM assistance under human direction. Prompts, reviews, and architectural decisions were owned by a professional software engineer — the model accelerates drafting and exploration; it does not replace judgment on APIs, dependency direction, or what ships.
 
+## Testing
+
+The test suite needs ext-posi for its memory tests; the package does not. Those two cases, in `tests/Integration/CanvasTest.php`, allocate the memory they hand a canvas with ext-posi, and skip with a message that names it where it is not loaded. ext-posi is a `require-dev` and `suggest` entry, never a `require`. The Windowless suite puts nothing on screen; the Integration suite opens real windows.
+
 ## Contributing
 
 Thank you for considering contributing to Venusian GTK! The contribution guide can be found in the [Venusian documentation](https://venusian.projectsaturnstudios.com/docs/contributions).

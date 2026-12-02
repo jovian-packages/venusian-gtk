@@ -5,7 +5,7 @@ description: The GTK column, row, fixed, label, button, check box, switch and dr
 resource: src/UI/
 tags: [gtk, primitives]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-11-27T02:50:00Z }
+generated: { by: claude-sonnet/5.5, at: 2026-12-02T18:32:05Z }
 sources:
   - id: native
     resource: src/UI/Concerns/GtkNative.php
@@ -43,6 +43,7 @@ Each extends Topside's class (`TKColumn`, `TKRow`, `TKFixed`, `TKFlow`, `TKOverl
 | `GtkToggleButton` | `GtkToggleButton` |
 | `GtkSegmentedControl` | linked `GtkToggleButton`s in a group |
 | `GtkImage` | `GtkPicture` in a box, which keeps one at START from growing to the column; set by file name (ext-gtk returns an SVG's paintable as a plain GObject); GTK gives an empty GtkSvg for a file that is no picture, so that is refused. A file is decoded once: the picture is set, then its own paintable is checked; a refused file puts the one before back (until 2026-11-26 a throwaway `GtkPicture` decoded it first to check it, then the picture again) |
+| `GtkCanvas` | `GtkPicture` (can shrink, content fit FILL) inside a `GtkScrolledWindow` of its own with both policies `EXTERNAL`: a picture's natural size is its texture's, which is the canvas's pixel size and more than its size in units on a screen of a higher scale; the scrolled window gives the picture its own size and reports none of the picture's, so the canvas's size comes from the layout alone (`GtkScrolledWindow` has no natural-size propagation unless asked, and ext-gtk binds no setter for it). `readPixelSize()` is the scrolled window's width and height times `readScale()`, which is `GtkNative::getSurface()->getScale()` once the widget is on a surface (the fractional scale: 1.25, 1.5) and the widget's integer `getScaleFactor()` before. `readFormat()` is premultiplied BGRA (`GdkMemoryFormat::B8G8R8A8_PREMULTIPLIED`). `applyMemory()` copies the memory with `GBytes::new(address, stride x height)` (a texture's bytes never change once it is made) and makes a texture: with `GdkMemoryTextureBuilder` (GTK 4.16 and newer) given the texture before as the update texture and the changed rects as the update region when it is of the same size, else `GdkMemoryTexture::new`; the picture's paintable is that texture, kept for the next. Its size is asked by the window after each pump, as any watching view's. |
 | `GtkScrollView` | `GtkScrolledWindow` |
 | `GtkTabView` | `GtkNotebook`, scrollable tabs |
 | `GtkSplitView` | `GtkPaned` in a `GtkOverlay` (the paned claims the press before a controller on itself sees it); a move while a press that began on the handle is held is the user's, told as it happens; a 50 ms timeout follows the length (GTK has no resize signal) |
